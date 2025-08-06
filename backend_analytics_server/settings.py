@@ -69,7 +69,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend_analytics_server.wsgi.application'
 
-API_URL = 'https://jsonplaceholder.typicode.com/posts'
+API_URL = 'https://jonthz.pythonanywhere.com/landing/api/index/'
 
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases

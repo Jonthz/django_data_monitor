@@ -43,12 +43,12 @@
         </div>
         <div>
           <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-            Indicador 2
+            Correos únicos
           </p>
           <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
 
             <!-- START - valor del indicador 2 -->
-            Valor 2
+            {{ unique_emails }}
             <!-- END - valor del indicador 2 -->
 
           </p>
@@ -66,12 +66,12 @@
         </div>
         <div>
           <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-            Indicador 3
+            Quieren más información
           </p>
           <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
 
             <!-- START - valor del indicador 3 -->
-            Valor 3
+            {{ wants_more_info }}
             <!-- END - valor del indicador 3 -->
 
           </p>
@@ -89,14 +89,29 @@
         </div>
         <div>
           <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
-            Indicador 4
+            Fuentes distintas
           </p>
           <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
 
             <!-- START - valor del indicador 4 -->
-            Valor 4
+            {{ unique_sources }}
             <!-- END - valor del indicador 4 -->
 
+          </p>
+        </div>
+      </div>
+
+      <!-- Indicador: Última respuesta -->
+      <div class="flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+        <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
+          <!-- icono -->
+        </div>
+        <div>
+          <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">
+            Última respuesta
+          </p>
+          <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">
+            {{ last_timestamp }}
           </p>
         </div>
       </div>
@@ -107,42 +122,37 @@
 
       <!-- BEGIN - Datos -->
       <div class="row-span-1 w-full overflow-hidden rounded-lg shadow-xs mb-6">
-
         <div class="w-full overflow-x-auto">
           <table class="w-full whitespace-no-wrap">
             <thead>
               <tr
                 class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                <th class="px-4 py-3">Columna 1</th>
-                <th class="px-4 py-3">Columna 2</th>
+                <th class="px-4 py-3">Correo</th>
+                <th class="px-4 py-3">Nombre</th>
+                <th class="px-4 py-3">Fuente</th>
+                <th class="px-4 py-3">Fecha</th>
+                <th class="px-4 py-3">¿Quiere más info?</th>
               </tr>
             </thead>
             <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-
-              <!-- START - respuestas -->
+              {% for post in posts %}
               <tr class="text-gray-700 dark:text-gray-400">
+                <td class="px-4 py-3 text-sm">{{ post.email|default:"-" }}</td>
+                <td class="px-4 py-3 text-sm">{{ post.name|default:"-" }}</td>
+                <td class="px-4 py-3 text-sm">{{ post.source|default:"-" }}</td>
+                <td class="px-4 py-3 text-sm">{{ post.timestamp|default:"-" }}</td>
                 <td class="px-4 py-3 text-sm">
-                  <!-- START - fila.valor1 -->
-                  fila.valor1
-                  <!-- END - fila.valor1 -->
-                </td>
-                <td class="px-4 py-3 text-sm">
-                  <!-- START - fila.valor2 -->
-                  fila.valor2
-                  <!-- END - fila.valor2 -->
+                  {% if post.wantsMoreInfo %}Sí{% else %}No{% endif %}
                 </td>
               </tr>
-              <!-- END - respuestas -->
-
+              {% endfor %}
             </tbody>
           </table>
         </div>
         <div
           class="grid px-4 py-3 text-xs font-semibold tracking-wide text-gray-500 uppercase border-t dark:border-gray-700 bg-gray-50 sm:grid-cols-9 dark:text-gray-400 dark:bg-gray-800">
           <span class="flex items-center col-span-3">
-            <!-- START - # total de respuestas -->
-            XXX
-            <!-- END - # total de respuestas -->
+            {{ total_responses }}
             respuestas
           </span>
         </div>
@@ -164,3 +174,4 @@
 
   </div>
 </main>
+<!-- Falta el script para los gráficos, ponerlo despues-->
