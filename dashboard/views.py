@@ -4,8 +4,10 @@ from django.http import JsonResponse
 from django.conf import settings
 from collections import Counter
 import json
+from django.contrib.auth.decorators import login_required
 
 
+@login_required
 def index(request):
     response = requests.get(settings.API_URL)
     posts = response.json()

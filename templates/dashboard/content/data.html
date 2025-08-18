@@ -179,8 +179,8 @@
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     // Datos del gráfico pasados desde Django
-    const chartLabels = {{ chart_labels_json|safe }};
-    const chartData = {{ chart_data_json|safe }};
+    const chartLabels = JSON.parse('{{ chart_labels_json|escapejs }}');
+    const chartData = JSON.parse('{{ chart_data_json|escapejs }}');
     
     // Verificar si hay datos disponibles
     if (chartLabels && chartLabels.length > 0 && chartData && chartData.length > 0) {
