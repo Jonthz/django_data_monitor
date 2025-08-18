@@ -3,6 +3,7 @@ import requests
 from django.http import JsonResponse
 from django.conf import settings
 from collections import Counter
+import json
 
 
 def index(request):
@@ -20,6 +21,10 @@ def index(request):
     chart_labels = list(date_counts.keys())
     chart_data = list(date_counts.values())
 
+    # Convertir datos del gráfico a JSON para el template
+    chart_labels_json = json.dumps(chart_labels)
+    chart_data_json = json.dumps(chart_data)
+
     data = {
         'title': "Landing Page' Dashboard",
         'total_responses': total_responses,
@@ -30,5 +35,7 @@ def index(request):
         'posts': posts,
         'chart_labels': chart_labels,
         'chart_data': chart_data,
+        'chart_labels_json': chart_labels_json,
+        'chart_data_json': chart_data_json,
     }
     return render(request, 'dashboard/index.html', data)
