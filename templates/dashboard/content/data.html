@@ -163,7 +163,7 @@
       <div class="row-span-1 grid gap-6 mb-8 md:grid-cols-12">
         <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
           <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
-            Título del gráfico
+            Respuestas por fecha
           </h4>
           <canvas id="line"></canvas>
         </div>
@@ -174,4 +174,19 @@
 
   </div>
 </main>
-<!-- Falta el script para los gráficos, ponerlo despues-->
+
+<!-- Script para inicializar el gráfico con datos dinámicos -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Datos del gráfico pasados desde Django
+    const chartLabels = {{ chart_labels_json|safe }};
+    const chartData = {{ chart_data_json|safe }};
+    
+    // Verificar si hay datos disponibles
+    if (chartLabels && chartLabels.length > 0 && chartData && chartData.length > 0) {
+        createLineChart(chartLabels, chartData);
+    } else {
+        initDefaultChart();
+    }
+});
+</script>
